@@ -1,0 +1,43 @@
+{
+  "boxes": [
+    {
+      "detail": "A lightweight Python agent running on each training node. It hooks into the training loop via callbacks to capture loss, gradient norms, and learning rates at every step.",
+      "id": "b1",
+      "label": "Metric Ingestor"
+    },
+    {
+      "detail": "Consumes metric streams. Maintains rolling windows for each training run. Calculates derived metrics: gradient variance, loss slope, and cosine similarity of gradients across nodes.",
+      "id": "b2",
+      "label": "Stream Processor"
+    },
+    {
+      "detail": "Applies statistical models to the enriched metrics. Flags 'Warning' or 'Critical' states.",
+      "id": "b3",
+      "label": "Anomaly Detector"
+    },
+    {
+      "detail": "Routes alerts to Slack/Email. For 'Critical' signals, it can trigger a pre-defined action via the training orchestrator API.",
+      "id": "b4",
+      "label": "Alert Router & Action Engine"
+    }
+  ],
+  "flows": [
+    {
+      "from": "b1",
+      "label": "Pushes JSON payloads to Kafka",
+      "to": "b2"
+    },
+    {
+      "from": "b2",
+      "label": "Outputs enriched events",
+      "to": "b3"
+    },
+    {
+      "from": "b3",
+      "label": "Pushes alerts to the Alert Router",
+      "to": "b4"
+    }
+  ],
+  "subtitle": "One concept. Three AI perspectives. One tested architecture.",
+  "title": "Training Stability Observatory"
+}

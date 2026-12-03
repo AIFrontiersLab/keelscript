@@ -1,0 +1,21 @@
+flowchart LR
+  b1["Metric Ingestor"]
+  b2["Stream Processor"]
+  b3["Anomaly Detector"]
+  b4["Alert Router & Action Engine"]
+  b1 -->|Pushes JSON payloads to Kafka| b2
+  b2 -->|Outputs enriched events| b3
+  b3 -->|Pushes alerts to the Alert Router| b4
+
+flowchart TB
+  subgraph happy [Happy path]
+    h_b1["Metric Ingestor"]
+    h_b2["Stream Processor"]
+    h_b3["Anomaly Detector"]
+    h_b4["Alert Router & Action Engine"]
+    h_b1 --> h_b2
+    h_b2 --> h_b3
+    h_b3 --> h_b4
+  end
+  fail["Failure / abstain"]
+  h_b4 -.-> fail

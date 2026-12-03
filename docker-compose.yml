@@ -1,0 +1,9 @@
+services:
+  training-stability-observatory:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      TRAINING_STABILITY_OBSERVATORY_CONFIG: /app/config/development.toml
+      TRAINING_STABILITY_OBSERVATORY_HTTP__HOST: 0.0.0.0
+    volumes:
+      - ./var:/app/var
